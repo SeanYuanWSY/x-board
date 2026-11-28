@@ -190,3 +190,25 @@ test("CLI inline flag mode compiles markets preset into 4 valid search URLs", ()
     assert.ok(r.query.includes("-giveaway -airdrop"));
   }
 });
+
+test("preset angle keywords localize for zh and omit English terms for other non-en languages", () => {
+  const zhRes = compileTopicConfig({
+    preset: "research",
+    topics: ["Rust", "SQLite"],
+    lang: "zh",
+  });
+  assert.ok(zhRes.rounds[0].query.includes("论文") && !zhRes.rounds[0].query.includes("paper"));
+  assert.ok(zhRes.rounds[1].query.includes("开源"));
+  assert.ok(zhRes.rounds[2].query.includes("架构") && !zhRes.rounds[2].query.includes("architecture"));
+  assert.ok(zhRes.rounds[3].query.includes("复现") && !zhRes.rounds[3].query.includes("reproduce"));
+
+  const jaComm = compileTopicConfig({
+    preset: "community",
+    listId: "987654321",
+    lang: "ja",
+  });
+  for (const r of jaComm.rounds) {
+    assert.ok(r.query.includes("lang:ja"));
+    assert.doesNotMatch(r.query, /\b(lessons|tutorial|unpopular opinion)\b/);
+  }
+});

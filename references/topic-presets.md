@@ -13,7 +13,7 @@ Searching with 1 broad query misses grassroots bug reports, benchmarks, and crit
 | `markets` | Industry news, public companies, macro/sector trends | `official` (top) · `metrics` (top) · `analysis` (top) · `risks` (live) |
 | `community` | Creators, design, indie builders, hobby communities | `voices` (top) · `threads` (top) · `guides` (top) · `debates` (live) |
 
-Run any preset without writing JSON:
+Run any preset without writing JSON (`--lang` localizes built-in angle terms for `en`/`zh`, and omits English preset terms for other languages — define custom `rounds` below if you want localized angle terms in another language):
 
 ```sh
 node "<skill-dir>/scripts/build-queries.mjs" \

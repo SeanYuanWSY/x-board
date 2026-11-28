@@ -73,5 +73,5 @@ node "<skill-dir>/scripts/render.mjs" <day.json> --out <site-dir>
 - Never run fact-checking unless the user explicitly asks; keep disclaimers in `notes`.
 
 ## Verification
-1. Open `<site-dir>/index.html` in a browser (desktop and ~390px mobile) and confirm all images load, native posts have 1 screenshot, foreign posts have 2 distinct screenshots, and click-to-zoom works.
+1. Inspect the board visually (desktop and ~390px mobile). Note: `index.html` loads `days/<date>.html` inside an `<iframe>` (cross-document DOM checks are blocked under `file://`), so automated image/lightbox checks should open `<site-dir>/days/<date>.html` directly or serve `<site-dir>` over local HTTP.
 2. After tool changes, run `node --test test/render.test.mjs test/build-queries.test.mjs`.

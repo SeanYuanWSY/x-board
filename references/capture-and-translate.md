@@ -4,7 +4,7 @@ Use **any** browser automation tool available in your environment (Ego Browser, 
 
 ## Browser adapter notes
 
-- **Ego Browser ([citrolabs/ego-lite](https://github.com/citrolabs/ego-lite))**: open an isolated task space (inherits your logged-in profile without touching active tabs), run `findTargetArticle` / `applyTranslation` in the page context, clip using the returned page coordinates, and close the task space when finished.
+- **Ego Browser ([citrolabs/ego-lite](https://github.com/citrolabs/ego-lite))**: open an isolated task space (inherits your logged-in profile without touching active tabs), set `1440×1000, deviceScaleFactor: 1` via CDP (`Emulation.setDeviceMetricsOverride`, as Ego Browser has no `page.setViewportSize()`), run `findTargetArticle` / `applyTranslation` in the page context, clip using the returned page coordinates (`page.screenshot({ clip })` honors coordinates even past 1000px height), and close the task space when finished.
 - **Playwright / Puppeteer**: set desktop viewport `1440×1000, deviceScaleFactor: 1`, evaluate `findTargetArticle(sid)`, capture `page.screenshot({ clip: rect })`, then run `applyTranslation` if foreign-language and capture `translated_image`.
 - **Chrome DevTools MCP / raw CDP**: pass the same `1440×1000` device metrics and clip rectangle (`Page.captureScreenshot` with `clip: { x, y, width, height, scale: 1 }`).
 
@@ -83,4 +83,5 @@ async function applyTranslation({ sid, translations }) {
 ```
 
 - Keep `@handles`, URLs, numbers, prices, dates, and model names unchanged.
+- Note: assigning `textContent` flattens inline links/SVG emojis inside the translated node into plain text/system emojis (expected), and X's focal `<article>` may include the bottom `"Post your reply"` box.
 - Never insert `translated_image` if translation failed — `scripts/render.mjs` rejects identical screenshots.

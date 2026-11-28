@@ -32,6 +32,7 @@ export const PRESETS = {
         name: "Official Releases & Announcements",
         tab: "top",
         angleKeywords: ["release", "launch", "announcing"],
+        angleKeywordsZh: ["发布", "上线", "更新"],
         preferAccounts: true,
       },
       {
@@ -39,18 +40,21 @@ export const PRESETS = {
         name: "Pricing, Plans & Changes",
         tab: "live",
         angleKeywords: ["pricing", "plan", "free", "cost"],
+        angleKeywordsZh: ["价格", "套餐", "收费", "免费"],
       },
       {
         id: "hands-on",
         name: "Hands-on Tests & Limits",
         tab: "live",
         angleKeywords: ["benchmark", "tested", "limit", "review"],
+        angleKeywordsZh: ["实测", "体验", "额度", "测评"],
       },
       {
         id: "workflows",
         name: "Workflows & Community Tips",
         tab: "top",
         angleKeywords: ["workflow", "tip", "guide", "setup"],
+        angleKeywordsZh: ["工作流", "技巧", "教程", "用法"],
       },
     ],
   },
@@ -63,6 +67,7 @@ export const PRESETS = {
         name: "Papers & Benchmarks",
         tab: "top",
         angleKeywords: ["paper", "arxiv", "benchmark"],
+        angleKeywordsZh: ["论文", "arxiv", "基准"],
         include: ["links"],
       },
       {
@@ -70,6 +75,7 @@ export const PRESETS = {
         name: "Open-Source Releases",
         tab: "top",
         angleKeywords: ["open source", "github", "release"],
+        angleKeywordsZh: ["开源", "github", "发布"],
         include: ["links"],
       },
       {
@@ -77,12 +83,14 @@ export const PRESETS = {
         name: "Engineering Breakdowns",
         tab: "top",
         angleKeywords: ["architecture", "implementation", "thread"],
+        angleKeywordsZh: ["架构", "原理", "拆解"],
       },
       {
         id: "critiques",
         name: "Replications & Critiques",
         tab: "live",
         angleKeywords: ["reproduce", "issue", "limitation", "eval"],
+        angleKeywordsZh: ["复现", "问题", "评测", "踩坑"],
       },
     ],
   },
@@ -95,6 +103,7 @@ export const PRESETS = {
         name: "Official Announcements & Filings",
         tab: "top",
         angleKeywords: ["announces", "earnings", "filing"],
+        angleKeywordsZh: ["公告", "财报", "发布"],
         preferAccounts: true,
       },
       {
@@ -102,18 +111,21 @@ export const PRESETS = {
         name: "Data & Numbers",
         tab: "top",
         angleKeywords: ["revenue", "growth", "data", "chart"],
+        angleKeywordsZh: ["营收", "增长", "数据", "走势"],
       },
       {
         id: "analysis",
         name: "Analyst & Practitioner Takes",
         tab: "top",
         angleKeywords: ["analysis", "thesis", "breakdown"],
+        angleKeywordsZh: ["分析", "观点", "研报"],
       },
       {
         id: "risks",
         name: "Risks & Catalysts",
         tab: "live",
         angleKeywords: ["risk", "regulation", "headwind", "catalyst"],
+        angleKeywordsZh: ["风险", "监管", "利空", "催化"],
       },
     ],
   },
@@ -126,6 +138,7 @@ export const PRESETS = {
         name: "Key Voices",
         tab: "top",
         angleKeywords: [],
+        angleKeywordsZh: [],
         preferAccounts: true,
       },
       {
@@ -133,22 +146,32 @@ export const PRESETS = {
         name: "High-Signal Threads",
         tab: "top",
         angleKeywords: ["thread", "lessons", "breakdown"],
+        angleKeywordsZh: ["长文", "总结", "经验"],
       },
       {
         id: "guides",
         name: "Tutorials & Templates",
         tab: "top",
         angleKeywords: ["tutorial", "template", "how to"],
+        angleKeywordsZh: ["教程", "模板", "指南"],
       },
       {
         id: "debates",
         name: "Debates & Counterpoints",
         tab: "live",
         angleKeywords: ["unpopular opinion", "overrated", "actually"],
+        angleKeywordsZh: ["争议", "吐槽", "避坑"],
       },
     ],
   },
 };
+
+function resolvePresetAngleKeywords(round, lang) {
+  const normalized = lang ? String(lang).trim().toLowerCase() : "";
+  if (!normalized || normalized === "en") return round.angleKeywords;
+  if (normalized === "zh") return round.angleKeywordsZh ?? [];
+  return [];
+}
 
 function normalizeList(value, fieldName) {
   if (value === undefined || value === null) return [];
@@ -426,6 +449,7 @@ export function compileTopicConfig(config) {
     const preset = PRESETS[presetKey];
     roundsOut = preset.rounds.map((r) => {
       const tab = defaultTab ?? r.tab ?? "top";
+      const localizedAngles = resolvePresetAngleKeywords(r, config.lang);
       let keywords;
       let angleKeywords;
       let from;
@@ -437,12 +461,12 @@ export function compileTopicConfig(config) {
         listId = undefined;
       } else if (topics.length > 0) {
         keywords = topics;
-        angleKeywords = r.angleKeywords;
+        angleKeywords = localizedAngles;
       } else if (defaultListId) {
-        angleKeywords = r.angleKeywords;
+        angleKeywords = localizedAngles;
       } else {
         from = accounts;
-        angleKeywords = r.angleKeywords;
+        angleKeywords = localizedAngles;
       }
 
       const query = buildAdvancedQuery({
@@ -506,7 +530,7 @@ Options:
   --list <id>             Numeric X List ID
   --since YYYY-MM-DD      Start date (inclusive)
   --until YYYY-MM-DD      End date (inclusive)
-  --lang <code>           2-3 letter ISO language code (e.g. en, zh, ja)
+  --lang <code>           2-3 letter ISO language code (en/zh localize preset angles; others omit English terms)
   --min-likes <n>         Minimum likes (min_faves:<n>)
   --min-retweets <n>      Minimum retweets (min_retweets:<n>)
   --min-replies <n>       Minimum replies (min_replies:<n>)

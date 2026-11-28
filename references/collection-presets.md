@@ -52,8 +52,8 @@ node "<skill-dir>/scripts/build-queries.mjs" examples/topic-config.example.json 
 
 Also check any curated **X List** (`https://x.com/i/lists/<listId>`) or target accounts directly:
 
-1. Open each URL (or X List) in the browser and pause ~1.5s for feed hydration.
-2. Scroll 2–3 screens with short human-paced pauses (400–800ms) and collect candidate `<article>` status URLs (`a[href*="/status/"]` containing `<time>`), author handles, snippets, and detected language.
+1. Open each URL (or X List) in the browser and **wait for hydrated tweet links** (`article a[href*="/status/"]`, e.g. `waitForSelector` up to 8–10s) rather than a fixed delay — X renders empty `<article>` skeleton placeholders first.
+2. Scroll 2–3 screens with short human-paced pauses (400–800ms) and collect candidate `<article>` status URLs (prefer `a[href*="/status/"]` containing `<time>`, falling back to any `a[href*="/status/"]` matching `/\/[^/]+\/status\/\d+$/` since search cards can omit `<time>`), author handles, snippets, and detected language.
 3. Deduplicate across rounds by `statusId`, drop obvious noise/reposts, select 12–16 posts balanced across groups, and proceed directly to [capture-and-translate.md](capture-and-translate.md).
 
 **Recommended browser modes:**
