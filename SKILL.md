@@ -30,21 +30,26 @@ Read [references/capture-and-translate.md](references/capture-and-translate.md) 
 - **Foreign-language posts**: capture **2** screenshots of the exact tweet: untouched original (`image`) and DOM-translated (`translated_image`, replacing only tweet text nodes while keeping author, timestamp, media, and counts intact).
 - **Exact targeting**: match `<article>` by `statusId` (never fall back to the first article on a reply thread).
 
-Write a day JSON manifest (see `examples/demo-day.json` or `node scripts/render.mjs --help`):
+Write a day JSON manifest (see `examples/demo-day.json` or `node "<skill-dir>/scripts/render.mjs" --help`, where `<skill-dir>` is the folder containing this `SKILL.md`):
+
+- Required: `date` (`"YYYY-MM-DD"` or `"YYYY-MM-DD-tag"`), non-empty `groups` with `posts[]` (`link`, `image`).
+- Optional top-level: `lang` (`"zh"` default or `"en"`), `label`, `title`, `subtitle`, `lead`, `notes`.
+- Optional per-post: `translated_image`, `translation` (text fallback when no translated image), `alt`.
+- Relative `image` / `translated_image` paths resolve relative to the JSON manifest's directory (or CWD when reading `-` from stdin).
 
 ```json
 {
   "date": "2026-11-28",
   "label": "Nov 28",
   "title": "X Daily Board · 2026-11-28",
-  "lang": "zh",
+  "lang": "en",
   "groups": [
     {
       "name": "Official",
       "meta": "Releases",
       "posts": [
-        { "link": "https://x.com/user/status/1", "image": "cn.png", "alt": "Native post" },
-        { "link": "https://x.com/user/status/2", "image": "en.png", "translated_image": "en-zh.png", "alt": "Translated post" }
+        { "link": "https://x.com/user/status/1", "image": "en.png", "alt": "Native post" },
+        { "link": "https://x.com/user/status/2", "image": "jp.png", "translated_image": "jp-en.png", "alt": "Translated post" }
       ]
     }
   ],
@@ -55,7 +60,7 @@ Write a day JSON manifest (see `examples/demo-day.json` or `node scripts/render.
 Render into the static site directory (repeat each day to grow the dropdown archive):
 
 ```sh
-node scripts/render.mjs <day.json> --out <site-dir>
+node "<skill-dir>/scripts/render.mjs" <day.json> --out <site-dir>
 ```
 
 ## Non-negotiable rules

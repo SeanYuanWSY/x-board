@@ -632,18 +632,33 @@ Options:
   -h, --help    Show this help message
   -v, --version Print version
 
+Manifest fields:
+  date          Required. "YYYY-MM-DD" or "YYYY-MM-DD-tag" (sorted newest first)
+  label         Optional day label in switcher (default: formatted date)
+  title         Optional page/header title
+  lang          Optional UI language: "zh" (default) | "en"
+  subtitle      Optional subtitle under header title
+  lead          Optional short intro paragraph above groups
+  notes         Optional string[] rendered in the Notes section
+  groups        Required. Non-empty [{ name, meta?, posts: [...] }]
+  posts[]       Required: link, image. Optional: translated_image, translation (text fallback), alt
+
+Image paths:
+  Relative image and translated_image paths resolve relative to <input.json>'s directory
+  (or the current working directory when reading JSON from stdin "-").
+
 Minimal input JSON:
   {
     "date": "2026-11-28",
     "label": "Nov 28",
     "title": "X Daily Board · 2026-11-28",
-    "lang": "zh",
+    "lang": "en",
     "groups": [
       {
         "name": "Official",
         "posts": [
-          { "link": "https://x.com/user/status/1", "image": "cn.png" },
-          { "link": "https://x.com/user/status/2", "image": "en.png", "translated_image": "en-zh.png" }
+          { "link": "https://x.com/user/status/1", "image": "en.png" },
+          { "link": "https://x.com/user/status/2", "image": "jp.png", "translated_image": "jp-en.png" }
         ]
       }
     ]
