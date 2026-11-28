@@ -4,7 +4,7 @@
 
 Turn an X/Twitter feed into a clean, browsable static HTML daily board — built as a zero-dependency Agent Skill + query builder + static renderer.
 
-![x-board preview](assets/preview.png)
+![x-board preview](assets/preview-en.png)
 
 ## What it does (and leaves to you)
 

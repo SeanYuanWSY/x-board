@@ -1,11 +1,6 @@
 ---
 name: x-board
-description: >-
-  Turn an X/Twitter feed into a clean, browsable static HTML daily board:
-  optional follow-graph expansion via XActions, pluggable collection presets
-  (Grok, XActions, browser automation such as Ego Browser/Playwright/CDP, or X
-  API/RSS) with multi-angle domain presets and an X query builder, exact post
-  screenshot capture, and a zero-dependency Node.js renderer.
+description: "把 X/Twitter 信息流转成按天切换的极简静态 HTML 看板：支持关注扩圈、多途径采集预设（Grok/XActions/浏览器含 Ego/API）、通用题材检索构造器、原帖精准抓图译图与零依赖渲染。用于 X 看板、推特日报、x-board、X/Twitter daily board；不用于普通网页文章摘要或替代宿主定时编排。"
 license: MIT
 metadata:
   version: "0.1.0"
