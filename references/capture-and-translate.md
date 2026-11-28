@@ -1,6 +1,12 @@
 # Browser Capture & In-Place Translation (Step 3)
 
-Use **any** browser automation tool available in your environment (Playwright, Chrome DevTools MCP, Puppeteer, etc.). Do not log in, like, repost, or modify account state unless the user explicitly requires an authenticated view.
+Use **any** browser automation tool available in your environment (Ego Browser, Playwright, Chrome DevTools MCP, Puppeteer, etc.). Do not log in, like, repost, or modify account state unless the user explicitly requires an authenticated view.
+
+## Browser adapter notes
+
+- **Ego Browser ([citrolabs/ego-lite](https://github.com/citrolabs/ego-lite))**: open an isolated task space (inherits your logged-in profile without touching active tabs), run `findTargetArticle` / `applyTranslation` in the page context, clip using the returned page coordinates, and close the task space when finished.
+- **Playwright / Puppeteer**: set desktop viewport `1440×1000, deviceScaleFactor: 1`, evaluate `findTargetArticle(sid)`, capture `page.screenshot({ clip: rect })`, then run `applyTranslation` if foreign-language and capture `translated_image`.
+- **Chrome DevTools MCP / raw CDP**: pass the same `1440×1000` device metrics and clip rectangle (`Page.captureScreenshot` with `clip: { x, y, width, height, scale: 1 }`).
 
 ## 1. Viewport and exact `<article>` matching
 

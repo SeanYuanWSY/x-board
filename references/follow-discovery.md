@@ -1,20 +1,21 @@
 # Follow Discovery & Curation (Optional Step 1)
 
-Use this step when a user starts with a blank or noisy X feed and wants to build a focused account pool before running daily searches.
+Use this step when a user starts with a blank or noisy X feed and wants to build a focused account pool or X List before running daily collection.
 
 ## Reuse existing tooling
 
-Do not re-implement X scrapers from scratch. Use [XActions](https://github.com/nirholas/XActions) (CLI, MCP, or browser scripts) to inspect the user's current following list and expand outward:
+Do not re-implement X scrapers from scratch. Use [XActions](https://github.com/nirholas/XActions) (Apache-2.0 — follow its license and X platform terms) via CLI, MCP, or browser scripts, or inspect publicly visible profiles directly in your browser:
 
-1. **Read current seed accounts**: export the user's existing following list or ask for 5–10 seed handles/topics they care about.
-2. **Graph expansion**: check who those seed accounts follow, interact with, or quote frequently, grouping candidates into:
-   - Official product/lab accounts
-   - Key engineers / researchers
-   - Active practitioners sharing real pricing, benchmarks, and workflows
-3. **Noise filtering**: exclude adult accounts, account resellers, affiliate spam, and engagement-bait repost farms.
+1. **Read seed accounts**: export the user's current following list, open an existing X List, or collect 5–10 seed handles and domain keywords.
+2. **Graph expansion**: inspect who those seed accounts follow, interact with, or quote frequently, grouping candidates into:
+   - Official organizations / maintainers
+   - Key practitioners / researchers / creators
+   - Active community voices sharing primary measurements, sources, or workflows
+3. **Noise filtering**: exclude spam farms, account resellers, affiliate bait, and engagement-only repost accounts.
+4. **Clean isolation via X List (recommended)**: instead of polluting a personal Home feed, save curated handles into a private or public **X List** and pass its `listId` into `scripts/build-queries.mjs` or your collection preset.
 
 ## Safety rule (read-only first)
 
-- Present the curated candidate handles with one-line reasons to the user **first**.
-- Only run follow/unfollow write actions after explicit user confirmation, and pace mutations slowly to avoid triggering X anti-bot locks.
-- Save the approved handles and topic keywords as your search prompt inputs in [grok-search-prompt.md](grok-search-prompt.md).
+- Present curated candidate handles with one-line reasons to the user **first**.
+- Only execute follow/unfollow or list write mutations after explicit user confirmation, and pace writes slowly to avoid anti-bot locks.
+- Next, pick a retrieval channel in [collection-presets.md](collection-presets.md) and search angles in [topic-presets.md](topic-presets.md).

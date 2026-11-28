@@ -1,0 +1,10 @@
+{
+  "preset": "research",
+  "topics": ["distributed systems", "database internals"],
+  "since": "2026-11-27",
+  "until": "2026-11-28",
+  "lang": "en",
+  "minLikes": 20,
+  "exclude": ["retweets"],
+  "excludeTerms": ["giveaway", "airdrop"]
+}
