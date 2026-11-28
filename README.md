@@ -44,7 +44,42 @@ Open `./demo-site/index.html` in any browser to inspect the generated board (syn
 
 ## Use as an Agent Skill
 
-Copy or symlink this repository into your agent's skills directory (for example `~/.agents/skills/x-board`), then ask your agent to follow [SKILL.md](SKILL.md) with your chosen collection preset, domain preset, topics, and target language.
+**Option 1 — One-line install (Skills CLI)**
+
+```sh
+npx skills add SeanYuanWSY/x-board
+```
+
+**Option 2 — Git clone**
+
+```sh
+git clone https://github.com/SeanYuanWSY/x-board.git ~/.agents/skills/x-board
+```
+
+### Starter prompts (copy & send to your Agent)
+
+- **Browser mode (`research` preset):** `"Use x-board in browser mode with the research preset on Rust and SQLite to build today's board."`
+- **XActions mode (`product` preset):** `"Use x-board with XActions and the product preset to collect today's updates on AI coding editors and render ./site."`
+- **Grok / custom angles:** `"Use x-board with Grok across 4 custom rounds for semiconductor packaging and build an English daily board."`
+
+## Optional upstream tools (bring your own, copy-paste setup)
+
+`x-board` stays zero-dependency on purpose and does not bundle scraping/browser packages. Install only the lane you choose:
+
+- **Follow discovery & operator search ([XActions](https://github.com/nirholas/XActions), Apache-2.0)**:
+  ```sh
+  npx xactions profile <handle>          # zero-install quick check
+  npx xactions login                     # unlock search & follower inspection
+  npx xactions search "<query>" --limit 50
+  ```
+- **Browser capture with existing logins ([Ego Browser](https://github.com/citrolabs/ego-lite), MIT)**:
+  ```sh
+  npx skills add citrolabs/ego-lite      # or download the app at https://lite.ego.app/
+  ```
+- **Headless / Playwright MCP**:
+  ```sh
+  npx @playwright/mcp@latest
+  ```
 
 ## Workflow references
 

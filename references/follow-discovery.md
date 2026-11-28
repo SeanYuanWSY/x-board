@@ -6,6 +6,11 @@ Use this step when a user starts with a blank or noisy X feed and wants to build
 
 Do not re-implement X scrapers from scratch. Use [XActions](https://github.com/nirholas/XActions) (Apache-2.0 — follow its license and X platform terms) via CLI, MCP, or browser scripts, or inspect publicly visible profiles directly in your browser:
 
+```sh
+npx xactions profile <handle>   # quick zero-install profile check
+npx xactions login              # connect session for follower/following inspection
+```
+
 1. **Read seed accounts**: export the user's current following list, open an existing X List, or collect 5–10 seed handles and domain keywords.
 2. **Graph expansion**: inspect who those seed accounts follow, interact with, or quote frequently, grouping candidates into:
    - Official organizations / maintainers

@@ -37,6 +37,10 @@ Under the hood, [XActions](https://github.com/nirholas/XActions) pairs X Advance
 ```sh
 # 1. Generate 4 structured query strings
 node "<skill-dir>/scripts/build-queries.mjs" examples/topic-config.example.json --format json
+
+# 2. Quick-run via XActions CLI (no global install needed, or: npm install -g xactions)
+npx xactions login
+npx xactions search "<query>" --limit 50
 ```
 
 2. Feed each round's `query` into XActions (`searchTweets` MCP tool, CLI, or `src/scrapers/twitter/http/search.js` with `type: "Top"` or `"Latest"` matching the round's `tab`), deduplicate by `statusId`, and tag each item with its round name.
@@ -57,8 +61,8 @@ Also check any curated **X List** (`https://x.com/i/lists/<listId>`) or target a
 3. Deduplicate across rounds by `statusId`, drop obvious noise/reposts, select 12–16 posts balanced across groups, and proceed directly to [capture-and-translate.md](capture-and-translate.md).
 
 **Recommended browser modes:**
-- **Ego Browser ([citrolabs/ego-lite](https://github.com/citrolabs/ego-lite))**: ideal when the task relies on an existing logged-in X session. Open an isolated task space so browsing and screenshots never disturb the user's active tabs, and close temporary tabs when finished.
-- **Playwright / Puppeteer / Chrome DevTools MCP**: point at a dedicated profile or CDP session; avoid headless default user agents if X shows login gates, or stick to public status pages where accessible.
+- **Ego Browser ([citrolabs/ego-lite](https://github.com/citrolabs/ego-lite))**: ideal when the task relies on an existing logged-in X session (`npx skills add citrolabs/ego-lite`, or download from `https://lite.ego.app/`). Open an isolated task space so browsing and screenshots never disturb the user's active tabs, and close temporary tabs when finished.
+- **Playwright / Puppeteer / Chrome DevTools MCP**: point at a dedicated profile or CDP session (e.g., `npx @playwright/mcp@latest`); avoid headless default user agents if X shows login gates, or stick to public status pages where accessible.
 
 ## Preset 4: Official X API v2 / Existing RSS Bridges
 

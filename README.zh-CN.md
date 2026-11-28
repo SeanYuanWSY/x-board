@@ -44,7 +44,42 @@ node scripts/render.mjs examples/demo-day.json --out ./demo-site
 
 ## 作为 Agent Skill 使用
 
-把本仓库复制或软链接到你的 Agent Skill 目录（例如 `~/.agents/skills/x-board`），让 Agent 按 [SKILL.md](SKILL.md) 选择你的采集途径、领域预设、主题和目标语言即可。
+**方式一：一行安装（Skills CLI）**
+
+```sh
+npx skills add SeanYuanWSY/x-board
+```
+
+**方式二：Git 克隆**
+
+```sh
+git clone https://github.com/SeanYuanWSY/x-board.git ~/.agents/skills/x-board
+```
+
+### 开干示范口令（装完直接复制发给 Agent）
+
+- **浏览器模式（`research` 预设）：** *“用 x-board 的浏览器模式，按 research 预设围绕 Rust 和 SQLite 做今天的看板。”*
+- **XActions 模式（`product` 预设）：** *“用 x-board 配合 XActions，按 product 预设收集今天 AI 编程工具动态并渲染到 ./site。”*
+- **Grok / 自定义题材：** *“用 x-board 配 Grok 分 4 个自定义维度搜一下半导体封装进展，生成中文每日看板。”*
+
+## 可选上游工具（按需自备，复制即装）
+
+为保持仓库零依赖和通用性，`x-board` 不打包抓取和浏览器内核；按你选用的路线复制对应命令即可：
+
+- **关注扩圈 & 高级检索（[XActions](https://github.com/nirholas/XActions)，Apache-2.0）**：
+  ```sh
+  npx xactions profile <handle>          # 零安装先试看账号资料
+  npx xactions login                     # 登录以解锁搜索与关注关系读取
+  npx xactions search "<query>" --limit 50
+  ```
+- **复用已登录浏览器的隔离抓图（[Ego Browser](https://github.com/citrolabs/ego-lite)，MIT）**：
+  ```sh
+  npx skills add citrolabs/ego-lite      # 或直接下载桌面端：https://lite.ego.app/
+  ```
+- **Playwright MCP**：
+  ```sh
+  npx @playwright/mcp@latest
+  ```
 
 ## 流程文档
 
