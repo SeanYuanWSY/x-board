@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-28",
+  "label": "11月28日",
+  "title": "X 每日看板 · 2026-11-28",
+  "subtitle": "合成示例数据 · 原帖未改写",
+  "lead": "本示例展示中文单图与外文译图/原图双卡两种版式，点击任意图片可放大。",
+  "lang": "zh",
+  "groups": [
+    {
+      "name": "官方发布",
+      "meta": "示例 · 外文双图",
+      "posts": [
+        {
+          "link": "https://x.com/demo_lab/status/1000000000000000002",
+          "image": "assets/demo-en-orig.png",
+          "translated_image": "assets/demo-en-zh.png",
+          "alt": "@demo_lab 原帖示例"
+        }
+      ]
+    },
+    {
+      "name": "社区实测",
+      "meta": "示例 · 中文单图",
+      "posts": [
+        {
+          "link": "https://x.com/demo_dev/status/1000000000000000001",
+          "image": "assets/demo-cn.png",
+          "alt": "@demo_dev 中文原帖示例"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "中文原帖直接展示单张原图，不再重复贴图。",
+    "外文原帖左为中文译图（仅替换正文，其余原样），右为未改动原图。"
+  ]
+}
